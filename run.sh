@@ -1,3 +1,0 @@
-claude --dangerously-skip-permissions
-
-
