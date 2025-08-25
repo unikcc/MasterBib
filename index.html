@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master-Bib | 极速文献引用工具</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px 30px 35px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 8px;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+
+        .toolbar {
+            padding: 20px 30px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .toolbar-left {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .toolbar-right {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .export-btn, .copy-all-btn, .clear-btn {
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .export-btn {
+            background: #28a745;
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+        }
+
+        .export-btn:hover {
+            background: #218838;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+        }
+
+        .copy-all-btn {
+            background: #17a2b8;
+            box-shadow: 0 4px 15px rgba(23, 162, 184, 0.3);
+        }
+
+        .copy-all-btn:hover {
+            background: #138496;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(23, 162, 184, 0.4);
+        }
+
+        .clear-btn {
+            background: #dc3545;
+            box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);
+        }
+
+        .clear-btn:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(220, 53, 69, 0.4);
+        }
+
+        .input-section {
+            padding: 30px;
+            background: white;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            background: none;
+            border: none;
+            color: #666;
+            font-size: 16px;
+            cursor: pointer;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .tab.active {
+            color: #667eea;
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #667eea;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .input-label {
+            display: block;
+            margin-bottom: 10px;
+            color: #333;
+            font-weight: 500;
+            font-size: 1.1em;
+        }
+
+        #titleInput, #bibInput {
+            width: 100%;
+            min-height: 60px;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 16px;
+            resize: vertical;
+            transition: border-color 0.3s;
+        }
+
+        #bibInput {
+            min-height: 150px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+
+        #titleInput:focus, #bibInput:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .search-btn, .add-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 25px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .search-btn:hover, .add-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .search-btn:disabled, .add-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .loading {
+            display: none;
+            margin-top: 20px;
+            text-align: center;
+            color: #667eea;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .search-results {
+            margin-top: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .search-results.show {
+            display: block;
+        }
+
+        .result-item {
+            padding: 15px;
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+            transition: background 0.3s;
+            position: relative;
+        }
+
+        .result-item:hover {
+            background: #f8f9fa;
+        }
+
+        .result-item.selected {
+            background: #e8f0fe;
+            border-left: 3px solid #667eea;
+        }
+
+        .result-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .result-authors {
+            color: #666;
+            font-size: 0.95em;
+            margin-bottom: 3px;
+        }
+
+        .result-venue {
+            color: #888;
+            font-size: 0.9em;
+        }
+
+        .venue-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            margin-left: 8px;
+        }
+
+        .venue-badge.conference {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .venue-badge.journal {
+            background: #cce5ff;
+            color: #004085;
+        }
+
+        .venue-badge.arxiv {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .reference-list {
+            padding: 30px;
+            background: #fafafa;
+        }
+
+        .reference-item {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .reference-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .reference-item.highlight {
+            background: linear-gradient(to right, #fff3cd, white);
+            border-left: 4px solid #ffc107;
+        }
+
+        .reference-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .reference-details {
+            flex: 1;
+        }
+
+        .reference-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .reference-authors {
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .reference-venue {
+            color: #888;
+            font-size: 0.95em;
+        }
+
+        .reference-actions {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+
+        .reference-key {
+            background: #f0f0f0;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+        }
+
+        .reference-key:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .reference-key.editing {
+            background: white;
+            border: 2px solid #667eea;
+            padding: 6px 13px;
+        }
+
+        .reference-key input {
+            background: none;
+            border: none;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            width: 150px;
+            outline: none;
+        }
+
+        .edit-icon, .save-icon {
+            width: 14px;
+            height: 14px;
+            margin-left: 5px;
+            cursor: pointer;
+        }
+
+        .delete-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .delete-btn:hover {
+            background: #ff5252;
+            transform: scale(1.05);
+        }
+
+        .copy-icon {
+            width: 16px;
+            height: 16px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #333;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .toast.error {
+            background: #dc3545;
+        }
+
+        .toast.success {
+            background: #28a745;
+        }
+
+        .toast.warning {
+            background: #ffc107;
+            color: #333;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        .empty-state svg {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .stats {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .stat-item {
+            background: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .stat-value {
+            color: #333;
+            font-weight: 600;
+            font-size: 1.2em;
+        }
+
+        .help-text {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+
+        .mirror-selector {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .mirror-selector label {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .mirror-selector select {
+            padding: 5px 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            background: white;
+            cursor: pointer;
+        }
+
+        .mirror-status {
+            font-size: 0.85em;
+            padding: 3px 8px;
+            border-radius: 12px;
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .mirror-status.testing {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+
+        .mirror-status.error {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .confirm-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .confirm-modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .modal-title {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .modal-text {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .modal-btn {
+            padding: 10px 30px;
+            border: none;
+            border-radius: 20px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .modal-btn.confirm {
+            background: #dc3545;
+            color: white;
+        }
+
+        .modal-btn.cancel {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .modal-btn:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Master-Bib</h1>
+            <p style="font-size: 1.1em; opacity: 0.95; margin-bottom: 20px;">极速文献引用管理工具</p>
+            <div style="background: rgba(255,255,255,0.15); border-radius: 15px; padding: 15px 25px; max-width: 500px; margin: 0 auto;">
+                <strong style="font-size: 1.05em;">⚡ 三步搞定文献引用</strong>
+                <ol style="font-size: 0.95em; margin: 10px 0 5px 0; padding-left: 25px; text-align: left;">
+                    <li style="margin: 5px 0;">从 Google Scholar 复制文献标题</li>
+                    <li style="margin: 5px 0;">粘贴到 Master-Bib 一键搜索</li>
+                    <li style="margin: 5px 0;">点击复制引用键，完成！</li>
+                </ol>
+                <p style="font-size: 0.85em; opacity: 0.8; margin-top: 10px;">自动生成规范的引用键格式：Author+Year+Title</p>
+            </div>
+        </div>
+
+        <div class="toolbar">
+            <div class="toolbar-left">
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-label">文献总数：</span>
+                        <span class="stat-value" id="refCount">0</span>
+                    </div>
+                </div>
+            </div>
+            <div class="toolbar-right">
+                <button class="copy-all-btn" onclick="copyAllBib()">
+                    📋 复制Bib内容
+                </button>
+                <button class="export-btn" onclick="exportBib()">
+                    📥 导出到bib文件
+                </button>
+                <button class="reset-btn" onclick="resetAllCiteKeys()" style="background: #6c757d; color: white; padding: 12px 30px; border: none; border-radius: 25px; font-size: 16px; cursor: pointer; transition: all 0.3s;">
+                    🔄 重置引用名称
+                </button>
+                <button class="clear-btn" onclick="confirmClearAll()">
+                    🗑️ 清空所有
+                </button>
+            </div>
+        </div>
+
+        <div class="input-section">
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('search')">🔍 搜索文献</button>
+                <button class="tab" onclick="switchTab('manual')">✏️ 手动输入</button>
+            </div>
+
+            <div id="searchTab" class="tab-content active">
+                <div class="input-group">
+                    <label for="titleInput" class="input-label">
+                        输入文献标题搜索
+                    </label>
+                    <textarea id="titleInput" placeholder="例如：Attention is all you need" rows="2"></textarea>
+                    <p class="help-text">💡 直接粘贴从Google Scholar复制的标题，Enter搜索，点击引用键即可复制</p>
+                    <div class="mirror-selector">
+                        <label for="mirrorSelect">镜像选择：</label>
+                        <select id="mirrorSelect" onchange="onMirrorChange()">
+                            <option value="auto">🚀 自动选择最快</option>
+                            <option value="https://dblp.org">dblp.org (主站)</option>
+                            <option value="https://dblp.uni-trier.de">dblp.uni-trier.de (德国)</option>
+                            <option value="https://dblp.dagstuhl.de">dblp.dagstuhl.de (德国)</option>
+                        </select>
+                        <label style="margin-left: 20px;">
+                            <input type="checkbox" id="proxyCheck" checked onchange="onProxyChange()">
+                            使用代理（解决跨域）
+                        </label>
+                        <span id="mirrorStatus" class="mirror-status"></span>
+                    </div>
+                    <button class="search-btn" onclick="searchDblp()" id="searchBtn">
+                        🔍 搜索文献
+                    </button>
+                </div>
+                
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p id="loadingText">正在搜索 DBLP...</p>
+                    <button class="cancel-btn" onclick="cancelSearch()" style="margin-top: 15px; padding: 8px 20px; background: #6c757d; color: white; border: none; border-radius: 20px; cursor: pointer;">
+                        ⏹️ 停止搜索
+                    </button>
+                </div>
+
+                <div class="search-results" id="searchResults"></div>
+            </div>
+
+            <div id="manualTab" class="tab-content">
+                <div class="input-group">
+                    <label for="bibInput" class="input-label">
+                        手动输入 BIB 格式文献
+                    </label>
+                    <textarea id="bibInput" placeholder="@inproceedings{...&#10;  title = {...},&#10;  author = {...},&#10;  ...&#10;}"></textarea>
+                    <button class="add-btn" onclick="addManualReference()">
+                        ➕ 添加文献
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="reference-list" id="referenceList">
+            <div class="empty-state">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                </svg>
+                <p>暂无文献，请搜索或添加您的第一篇文献</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <div class="confirm-modal" id="confirmModal">
+        <div class="modal-content">
+            <div class="modal-title">确认清空</div>
+            <div class="modal-text">确定要清空所有文献吗？此操作不可恢复。</div>
+            <div class="modal-buttons">
+                <button class="modal-btn cancel" onclick="closeModal()">取消</button>
+                <button class="modal-btn confirm" onclick="clearAll()">确认清空</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let references = [];
+        let lastAddedId = null;
+        let editingId = null;
+        let currentAbortController = null;
+        
+        // DBLP镜像列表
+        const dblpMirrors = [
+            'https://dblp.org',
+            'https://dblp.uni-trier.de', 
+            'https://dblp.dagstuhl.de'
+        ];
+        let fastestMirror = null;
+        let selectedMirror = 'auto';
+        let mirrorSpeeds = {};
+        let useProxy = true; // 默认使用代理
+
+        // 页面加载时从localStorage读取数据
+        window.onload = function() {
+            loadReferences();
+            loadMirrorPreference();
+            testMirrors();
+        };
+
+        function loadMirrorPreference() {
+            const saved = localStorage.getItem('dblp_mirror_preference');
+            if (saved) {
+                selectedMirror = saved;
+                document.getElementById('mirrorSelect').value = saved;
+            }
+            
+            const savedProxy = localStorage.getItem('dblp_use_proxy');
+            if (savedProxy !== null) {
+                useProxy = savedProxy === 'true';
+                document.getElementById('proxyCheck').checked = useProxy;
+            }
+        }
+
+        function saveMirrorPreference(mirror) {
+            localStorage.setItem('dblp_mirror_preference', mirror);
+        }
+        
+        function onProxyChange() {
+            useProxy = document.getElementById('proxyCheck').checked;
+            localStorage.setItem('dblp_use_proxy', useProxy);
+            
+            if (!useProxy) {
+                showToast('直接访问可能因跨域限制失败，如遇问题请启用代理', 'warning');
+            }
+        }
+
+        function onMirrorChange() {
+            const select = document.getElementById('mirrorSelect');
+            selectedMirror = select.value;
+            saveMirrorPreference(selectedMirror);
+            
+            if (selectedMirror === 'auto') {
+                updateMirrorStatus('testing');
+                testMirrors();
+            } else {
+                updateMirrorStatus('selected');
+            }
+        }
+
+        function updateMirrorStatus(status, message = '') {
+            const statusEl = document.getElementById('mirrorStatus');
+            
+            if (status === 'testing') {
+                statusEl.className = 'mirror-status testing';
+                statusEl.textContent = '⏱️ 测试中...';
+            } else if (status === 'ready') {
+                statusEl.className = 'mirror-status';
+                if (selectedMirror === 'auto' && fastestMirror) {
+                    const hostname = new URL(fastestMirror).hostname;
+                    const speed = mirrorSpeeds[fastestMirror];
+                    statusEl.textContent = `✅ ${hostname} (${speed}ms)`;
+                } else if (selectedMirror !== 'auto') {
+                    statusEl.textContent = '✅ 已选择';
+                } else {
+                    statusEl.textContent = '✅ 就绪';
+                }
+            } else if (status === 'selected') {
+                statusEl.className = 'mirror-status';
+                statusEl.textContent = '✅ 手动选择';
+            } else if (status === 'error') {
+                statusEl.className = 'mirror-status error';
+                statusEl.textContent = '❌ ' + (message || '连接失败');
+            }
+        }
+
+        async function testMirrors() {
+            updateMirrorStatus('testing');
+            
+            // 测试所有镜像速度，选择最快的
+            const testPromises = dblpMirrors.map(async (mirror) => {
+                try {
+                    const start = Date.now();
+                    const controller = new AbortController();
+                    const timeout = setTimeout(() => controller.abort(), 3000);
+                    
+                    const testUrl = `${mirror}/search/publ/api?q=test&format=json&h=1`;
+                    
+                    if (useProxy) {
+                        const proxyUrl = 'https://api.allorigins.win/raw?url=';
+                        await fetch(proxyUrl + encodeURIComponent(testUrl), {
+                            signal: controller.signal
+                        });
+                    } else {
+                        await fetch(testUrl, {
+                            signal: controller.signal,
+                            mode: 'cors'
+                        });
+                    }
+                    
+                    clearTimeout(timeout);
+                    const time = Date.now() - start;
+                    mirrorSpeeds[mirror] = time;
+                    return { mirror, time };
+                } catch {
+                    mirrorSpeeds[mirror] = Infinity;
+                    return { mirror, time: Infinity };
+                }
+            });
+            
+            const results = await Promise.all(testPromises);
+            results.sort((a, b) => a.time - b.time);
+            
+            if (results[0].time !== Infinity) {
+                fastestMirror = results[0].mirror;
+                console.log(`Fastest mirror: ${fastestMirror} (${results[0].time}ms)`);
+                updateMirrorStatus('ready');
+            } else {
+                fastestMirror = dblpMirrors[0];
+                console.log('Using default mirror');
+                updateMirrorStatus('error', '所有镜像测试失败');
+            }
+        }
+
+        function loadReferences() {
+            const stored = localStorage.getItem('dblp_references');
+            if (stored) {
+                try {
+                    references = JSON.parse(stored);
+                    renderReferences();
+                    updateStats();
+                } catch (e) {
+                    console.error('Failed to load references:', e);
+                }
+            }
+        }
+
+        function saveReferences() {
+            localStorage.setItem('dblp_references', JSON.stringify(references));
+        }
+
+        function switchTab(tab) {
+            const tabs = document.querySelectorAll('.tab');
+            const contents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach(t => t.classList.remove('active'));
+            contents.forEach(c => c.classList.remove('active'));
+            
+            if (tab === 'search') {
+                tabs[0].classList.add('active');
+                document.getElementById('searchTab').classList.add('active');
+            } else {
+                tabs[1].classList.add('active');
+                document.getElementById('manualTab').classList.add('active');
+            }
+        }
+
+        function getVenueType(info) {
+            if (info.venue && info.venue.toLowerCase().includes('arxiv')) {
+                return 'arxiv';
+            } else if (info.journal) {
+                return 'journal';
+            } else if (info.booktitle) {
+                return 'conference';
+            }
+            return 'other';
+        }
+
+        function getVenuePriority(type) {
+            const priority = {
+                'conference': 1,
+                'journal': 2,
+                'other': 3,
+                'arxiv': 4
+            };
+            return priority[type] || 5;
+        }
+
+        async function searchDblp() {
+            const titleInput = document.getElementById('titleInput');
+            const query = titleInput.value.trim();
+            
+            if (!query) {
+                showToast('请输入文献标题', 'error');
+                return;
+            }
+
+            const searchBtn = document.getElementById('searchBtn');
+            const loading = document.getElementById('loading');
+            const loadingText = document.getElementById('loadingText');
+            const resultsDiv = document.getElementById('searchResults');
+            
+            // 创建新的AbortController
+            currentAbortController = new AbortController();
+            
+            searchBtn.disabled = true;
+            loading.classList.add('show');
+            resultsDiv.classList.remove('show');
+            resultsDiv.innerHTML = '';
+
+            try {
+                // 确定使用哪个镜像
+                let mirrorToUse;
+                if (selectedMirror === 'auto') {
+                    // 自动模式：使用最快的镜像
+                    if (!fastestMirror) {
+                        await testMirrors();
+                    }
+                    mirrorToUse = fastestMirror || dblpMirrors[0];
+                } else {
+                    // 手动模式：使用选择的镜像
+                    mirrorToUse = selectedMirror;
+                }
+                
+                loadingText.textContent = `正在从 ${new URL(mirrorToUse).hostname} 搜索...`;
+                
+                const dblpUrl = `${mirrorToUse}/search/publ/api?q=${encodeURIComponent(query)}&format=json&h=20`;
+                
+                let response;
+                if (useProxy) {
+                    const proxyUrl = 'https://api.allorigins.win/raw?url=';
+                    response = await fetch(proxyUrl + encodeURIComponent(dblpUrl), {
+                        signal: currentAbortController.signal
+                    });
+                } else {
+                    // 直接访问，可能会遇到CORS问题
+                    response = await fetch(dblpUrl, {
+                        signal: currentAbortController.signal,
+                        mode: 'cors'
+                    });
+                }
+                
+                if (!response.ok) {
+                    throw new Error('搜索失败');
+                }
+
+                const data = await response.json();
+                
+                if (data.result && data.result.hits && data.result.hits.hit) {
+                    let hits = data.result.hits.hit;
+                    
+                    // 按文献类型优先级排序
+                    hits.sort((a, b) => {
+                        const typeA = getVenueType(a.info);
+                        const typeB = getVenueType(b.info);
+                        return getVenuePriority(typeA) - getVenuePriority(typeB);
+                    });
+                    
+                    // 总是显示搜索结果，让用户手动选择
+                    displaySearchResults(hits);
+                } else {
+                    resultsDiv.innerHTML = '<p style="padding: 20px; text-align: center; color: #666;">未找到相关文献</p>';
+                    resultsDiv.classList.add('show');
+                }
+            } catch (error) {
+                if (error.name === 'AbortError') {
+                    showToast('搜索已取消', 'warning');
+                    resultsDiv.innerHTML = '<p style="padding: 20px; text-align: center; color: #666;">搜索已取消</p>';
+                    resultsDiv.classList.add('show');
+                } else {
+                    console.error('Search error:', error);
+                    // 如果当前镜像失败，尝试下一个
+                    if (fastestMirror) {
+                        const currentIndex = dblpMirrors.indexOf(fastestMirror);
+                        const nextMirror = dblpMirrors[(currentIndex + 1) % dblpMirrors.length];
+                        if (nextMirror !== fastestMirror) {
+                            fastestMirror = nextMirror;
+                            showToast('切换到备用镜像，请重试', 'warning');
+                        } else {
+                            showToast('搜索失败，请稍后重试', 'error');
+                        }
+                    } else {
+                        showToast('搜索失败，请稍后重试', 'error');
+                    }
+                }
+            } finally {
+                searchBtn.disabled = false;
+                loading.classList.remove('show');
+                loadingText.textContent = '正在搜索 DBLP...';
+                currentAbortController = null;
+            }
+        }
+
+        function cancelSearch() {
+            if (currentAbortController) {
+                currentAbortController.abort();
+            }
+        }
+
+        function displaySearchResults(hits) {
+            const resultsDiv = document.getElementById('searchResults');
+            
+            resultsDiv.innerHTML = hits.map((hit, index) => {
+                const info = hit.info;
+                
+                // 清理作者名字显示
+                const cleanAuthorDisplay = (author) => {
+                    const text = author.text || author;
+                    return text.replace(/\s+\d{4}$/, '').trim();
+                };
+                
+                const authors = info.authors ? 
+                    (Array.isArray(info.authors.author) ? 
+                        info.authors.author.map(cleanAuthorDisplay).join(', ') : 
+                        cleanAuthorDisplay(info.authors.author)) 
+                    : 'Unknown';
+                
+                const venue = info.venue || info.booktitle || info.journal || '';
+                const year = info.year || '';
+                const venueType = getVenueType(info);
+                
+                // 清理title显示
+                let displayTitle = info.title || '';
+                displayTitle = displayTitle.replace(/\[inline-graphic[^\]]*\]/g, '').trim();
+                displayTitle = displayTitle.replace(/\.$/, '');
+                
+                let badgeHtml = '';
+                if (venueType === 'conference') {
+                    badgeHtml = '<span class="venue-badge conference">会议</span>';
+                } else if (venueType === 'journal') {
+                    badgeHtml = '<span class="venue-badge journal">期刊</span>';
+                } else if (venueType === 'arxiv') {
+                    badgeHtml = '<span class="venue-badge arxiv">arXiv</span>';
+                }
+                
+                return `
+                    <div class="result-item" onclick="selectResult(${index})">
+                        <div class="result-title">${displayTitle} ${badgeHtml}</div>
+                        <div class="result-authors">👤 ${authors}</div>
+                        <div class="result-venue">📍 ${venue} ${year}</div>
+                    </div>
+                `;
+            }).join('');
+            
+            resultsDiv.classList.add('show');
+            
+            window.currentSearchResults = hits;
+        }
+
+        function selectResult(index) {
+            const hit = window.currentSearchResults[index];
+            const info = hit.info;
+            
+            // 检查是否已存在相同文献
+            const isDuplicate = references.some(ref => {
+                const refTitle = (ref.entry.title || '').toLowerCase();
+                const newTitle = (info.title || '').toLowerCase();
+                // 清理标题中的特殊字符再比较
+                const cleanTitle = (t) => t.replace(/[^a-z0-9\s]/g, '').trim();
+                return cleanTitle(refTitle) === cleanTitle(newTitle);
+            });
+            
+            if (isDuplicate) {
+                showToast('该文献已存在，请勿重复添加', 'warning');
+                return;
+            }
+            
+            // 清理作者名字，去除编号
+            const cleanAuthor = (author) => {
+                const text = author.text || author;
+                // 去除名字后的数字编号 (如 "Qing Li 0003" -> "Qing Li")
+                return text.replace(/\s+\d{4}$/, '').trim();
+            };
+            
+            const authors = info.authors ? 
+                (Array.isArray(info.authors.author) ? 
+                    info.authors.author.map(cleanAuthor).join(' and ') : 
+                    cleanAuthor(info.authors.author)) 
+                : 'Unknown';
+            
+            // 先生成entry和citeKey
+            const tempEntry = parseBib(generateBibFromInfo(info, authors));
+            const citeKey = generateCiteKey(tempEntry);
+            
+            // 检查缩写是否重复，如果重复则添加数字后缀
+            let finalCiteKey = citeKey;
+            let suffix = 2;
+            while (references.some(ref => ref.citeKey === finalCiteKey)) {
+                finalCiteKey = citeKey + suffix;
+                suffix++;
+            }
+            
+            // 用最终的citeKey重新生成BIB文本
+            const bibEntry = generateBibFromInfo(info, authors, finalCiteKey);
+            const entry = parseBib(bibEntry);
+            
+            const reference = {
+                id: Date.now(),
+                bibText: bibEntry,
+                entry: entry,
+                citeKey: finalCiteKey
+            };
+
+            references.push(reference);
+            lastAddedId = reference.id;
+            
+            saveReferences();
+            renderReferences();
+            updateStats();
+            showToast('文献添加成功！', 'success');
+            
+            document.getElementById('titleInput').value = '';
+            document.getElementById('searchResults').classList.remove('show');
+        }
+
+        function generateBibFromInfo(info, authors, citeKey = null) {
+            // 根据是否有journal字段判断类型
+            const type = info.journal ? 'article' : 'inproceedings';
+            // 使用传入的citeKey或者生成的citeKey，而不是DBLP的key
+            const key = citeKey || 'unknown';
+            
+            let bib = `@${type}{${key},\n`;
+            
+            // 清理title，去除特殊字符
+            if (info.title) {
+                let cleanTitle = info.title.replace(/\[inline-graphic[^\]]*\]/g, '').trim();
+                cleanTitle = cleanTitle.replace(/\.$/, ''); // 去除末尾的句号
+                bib += `  title = {${cleanTitle}},\n`;
+            }
+            
+            if (authors) bib += `  author = {${authors}},\n`;
+            
+            // 确保booktitle字段存在（会议论文）
+            if (type === 'inproceedings') {
+                let booktitle = info.booktitle || info.venue || '';
+                // 如果booktitle不包含Proceedings，添加它
+                if (booktitle && !booktitle.toLowerCase().includes('proceedings')) {
+                    // 处理常见会议名称格式
+                    if (booktitle.match(/^[A-Z]+(\s+\d{4})?$/)) {
+                        // 如果是纯大写缩写（如ECCV, CVPR 2024等）
+                        const conf = booktitle.replace(/\s+\d{4}$/, ''); // 去掉年份
+                        booktitle = `Proceedings of ${conf}`;
+                    }
+                }
+                if (booktitle) bib += `  booktitle = {${booktitle}},\n`;
+            }
+            
+            // 期刊论文使用journal字段
+            if (type === 'article' && info.journal) {
+                bib += `  journal = {${info.journal}},\n`;
+            }
+            
+            if (info.pages) bib += `  pages = {${info.pages}},\n`;
+            if (info.year) bib += `  year = {${info.year}},\n`;
+            if (info.volume) bib += `  volume = {${info.volume}},\n`;
+            if (info.number) bib += `  number = {${info.number}},\n`;
+            // 不再添加url和doi
+            
+            bib = bib.replace(/,\n$/, '\n');
+            bib += '}';
+            
+            return bib;
+        }
+
+        function parseBib(bibText) {
+            const entry = {};
+            
+            const typeMatch = bibText.match(/@(\w+)\s*{([^,]*),?/);
+            if (typeMatch) {
+                entry.type = typeMatch[1];
+                entry.key = typeMatch[2];
+            }
+
+            const fields = ['title', 'author', 'booktitle', 'journal', 'pages', 'year', 'volume', 'number'];
+            
+            fields.forEach(field => {
+                const regex = new RegExp(`${field}\\s*=\\s*[{"]([^}"]*)`, 'i');
+                const match = bibText.match(regex);
+                if (match) {
+                    entry[field] = match[1].trim();
+                }
+            });
+
+            if (!entry.author) {
+                const authorMatch = bibText.match(/author\s*=\s*{([^}]*)}/i);
+                if (authorMatch) {
+                    entry.author = authorMatch[1].trim();
+                }
+            }
+
+            return entry;
+        }
+
+        function generateCiteKey(entry) {
+            if (!entry.author || !entry.year || !entry.title) {
+                return 'unknown' + Date.now();
+            }
+
+            const authors = entry.author.split(/\s+and\s+/i);
+            const firstAuthor = authors[0].trim();
+            
+            let lastName = '';
+            if (firstAuthor.includes(',')) {
+                lastName = firstAuthor.split(',')[0].trim();
+            } else {
+                const parts = firstAuthor.split(/\s+/);
+                lastName = parts[parts.length - 1];
+            }
+            
+            // 首字母大写，其余小写
+            lastName = lastName.charAt(0).toUpperCase() + lastName.slice(1).toLowerCase();
+            lastName = lastName.replace(/[^a-zA-Z]/g, '');
+
+            const year = entry.year.slice(-2);
+
+            // 改进标题缩写生成
+            let titleAbbr = '';
+            const title = entry.title;
+            
+            // 检查是否有冒号
+            if (title.includes(':')) {
+                // 使用冒号前的部分
+                const beforeColon = title.split(':')[0].trim();
+                const words = beforeColon.split(/\s+/);
+                
+                // 如果冒号前只有一个词，直接用它
+                if (words.length === 1) {
+                    titleAbbr = words[0].replace(/[^a-zA-Z]/g, '');
+                } else {
+                    // 否则用前几个词的首字母
+                    titleAbbr = words.slice(0, 3)
+                        .map(w => w.charAt(0).toUpperCase())
+                        .join('');
+                }
+            } else {
+                // 没有冒号，使用前三个有意义的单词首字母
+                const words = title.split(/\s+/)
+                    .filter(w => w.length > 2 && !['the', 'and', 'for', 'with', 'from'].includes(w.toLowerCase()));
+                
+                if (words.length >= 3) {
+                    titleAbbr = words.slice(0, 3)
+                        .map(w => w.charAt(0).toUpperCase())
+                        .join('');
+                } else if (words.length > 0) {
+                    // 如果少于3个词，使用第一个词
+                    titleAbbr = words[0].replace(/[^a-zA-Z]/g, '');
+                }
+            }
+            
+            // 确保titleAbbr首字母大写
+            if (titleAbbr) {
+                titleAbbr = titleAbbr.charAt(0).toUpperCase() + titleAbbr.slice(1);
+            }
+
+            return `${lastName}${year}${titleAbbr}`;
+        }
+
+        function addManualReference() {
+            const bibText = document.getElementById('bibInput').value.trim();
+            if (!bibText) {
+                showToast('请输入 BIB 文献内容', 'error');
+                return;
+            }
+
+            const entry = parseBib(bibText);
+            
+            if (!entry.title) {
+                showToast('无法解析文献标题，请检查格式', 'error');
+                return;
+            }
+
+            const citeKey = generateCiteKey(entry);
+            
+            // 检查缩写是否重复
+            let finalCiteKey = citeKey;
+            let suffix = 2;
+            while (references.some(ref => ref.citeKey === finalCiteKey)) {
+                finalCiteKey = citeKey + suffix;
+                suffix++;
+            }
+            
+            // 更新BIB文本中的引用键
+            const updatedBibText = updateBibCiteKey(bibText, finalCiteKey);
+            
+            const reference = {
+                id: Date.now(),
+                bibText: updatedBibText,
+                entry: entry,
+                citeKey: finalCiteKey
+            };
+
+            references.push(reference);
+            lastAddedId = reference.id;
+            
+            saveReferences();
+            renderReferences();
+            document.getElementById('bibInput').value = '';
+            updateStats();
+            showToast('文献添加成功！', 'success');
+        }
+
+        function startEdit(id) {
+            if (editingId && editingId !== id) {
+                cancelEdit(editingId);
+            }
+            
+            editingId = id;
+            const ref = references.find(r => r.id === id);
+            if (!ref) return;
+            
+            const keyDiv = document.querySelector(`[data-ref-id="${id}"] .reference-key`);
+            keyDiv.classList.add('editing');
+            keyDiv.innerHTML = `
+                <input type="text" value="${ref.citeKey}" id="edit-${id}" />
+                <svg class="save-icon" onclick="saveEdit(${id})" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+            `;
+            
+            document.getElementById(`edit-${id}`).focus();
+            document.getElementById(`edit-${id}`).select();
+        }
+
+        function saveEdit(id) {
+            const input = document.getElementById(`edit-${id}`);
+            const newKey = input.value.trim();
+            
+            if (!newKey) {
+                showToast('缩写不能为空', 'error');
+                return;
+            }
+            
+            const ref = references.find(r => r.id === id);
+            if (ref) {
+                ref.citeKey = newKey;
+                // 更新BIB文本中的引用键
+                ref.bibText = updateBibCiteKey(ref.bibText, newKey);
+                saveReferences();
+                renderReferences();
+                showToast('缩写已更新', 'success');
+            }
+            
+            editingId = null;
+        }
+        
+        function updateBibCiteKey(bibText, newCiteKey) {
+            // 替换BIB文本中的引用键
+            return bibText.replace(/@(\w+)\{[^,]*,/, `@$1{${newCiteKey},`);
+        }
+
+        function cancelEdit(id) {
+            editingId = null;
+            renderReferences();
+        }
+
+        function deleteReference(id) {
+            references = references.filter(r => r.id !== id);
+            saveReferences();
+            renderReferences();
+            updateStats();
+            showToast('文献已删除', 'success');
+        }
+
+        function renderReferences() {
+            const listEl = document.getElementById('referenceList');
+            
+            if (references.length === 0) {
+                listEl.innerHTML = `
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                        <p>暂无文献，请搜索或添加您的第一篇文献</p>
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = references.map(ref => {
+                const isHighlight = ref.id === lastAddedId;
+                const venue = [
+                    ref.entry.booktitle || ref.entry.journal,
+                    ref.entry.year,
+                    ref.entry.volume,
+                    ref.entry.pages
+                ].filter(v => v).join(', ');
+
+                const isEditing = ref.id === editingId;
+
+                return `
+                    <div class="reference-item ${isHighlight ? 'highlight' : ''}" data-ref-id="${ref.id}">
+                        <div class="reference-content">
+                            <div class="reference-details">
+                                <div class="reference-title">${ref.entry.title || 'Untitled'}</div>
+                                <div class="reference-authors">👤 ${ref.entry.author || 'Unknown Authors'}</div>
+                                <div class="reference-venue">📍 ${venue || 'Unknown Venue'}</div>
+                            </div>
+                            <div class="reference-actions">
+                                <div class="reference-key" onclick="${isEditing ? '' : `copyKey('${ref.citeKey}')`}">
+                                    ${isEditing ? `
+                                        <input type="text" value="${ref.citeKey}" id="edit-${ref.id}" />
+                                        <svg class="save-icon" onclick="saveEdit(${ref.id})" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                        </svg>
+                                    ` : `
+                                        <span>${ref.citeKey}</span>
+                                        <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                                        </svg>
+                                        <svg class="edit-icon" onclick="event.stopPropagation(); startEdit(${ref.id})" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                                        </svg>
+                                    `}
+                                </div>
+                                <button class="delete-btn" onclick="deleteReference(${ref.id})">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            if (editingId) {
+                setTimeout(() => {
+                    const input = document.getElementById(`edit-${editingId}`);
+                    if (input) {
+                        input.focus();
+                        input.select();
+                    }
+                }, 0);
+            }
+        }
+
+        function copyKey(key) {
+            navigator.clipboard.writeText(key).then(() => {
+                showToast(`已复制: ${key}`, 'success');
+            }).catch(() => {
+                const textArea = document.createElement('textarea');
+                textArea.value = key;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                showToast(`已复制: ${key}`, 'success');
+            });
+        }
+
+        function copyAllBib() {
+            if (references.length === 0) {
+                showToast('没有可复制的文献', 'error');
+                return;
+            }
+
+            const bibContent = references.map(ref => ref.bibText).join('\n\n');
+            
+            navigator.clipboard.writeText(bibContent).then(() => {
+                showToast(`已复制 ${references.length} 篇文献到剪贴板`, 'success');
+            }).catch(() => {
+                // 降级方案
+                const textArea = document.createElement('textarea');
+                textArea.value = bibContent;
+                textArea.style.position = 'fixed';
+                textArea.style.left = '-999999px';
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                showToast(`已复制 ${references.length} 篇文献到剪贴板`, 'success');
+            });
+        }
+
+        function exportBib() {
+            if (references.length === 0) {
+                showToast('没有可导出的文献', 'error');
+                return;
+            }
+
+            const bibContent = references.map(ref => ref.bibText).join('\n\n');
+            const blob = new Blob([bibContent], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `references_${new Date().getTime()}.bib`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showToast(`已导出 ${references.length} 篇文献`, 'success');
+        }
+
+        function confirmClearAll() {
+            if (references.length === 0) {
+                showToast('没有文献需要清空', 'warning');
+                return;
+            }
+            document.getElementById('confirmModal').classList.add('show');
+        }
+
+        function resetAllCiteKeys() {
+            if (references.length === 0) {
+                showToast('没有文献需要重置', 'warning');
+                return;
+            }
+            
+            const usedKeys = new Set();
+            
+            references.forEach(ref => {
+                // 重新生成citeKey
+                const baseCiteKey = generateCiteKey(ref.entry);
+                
+                // 处理重复
+                let finalCiteKey = baseCiteKey;
+                let suffix = 2;
+                while (usedKeys.has(finalCiteKey)) {
+                    finalCiteKey = baseCiteKey + suffix;
+                    suffix++;
+                }
+                
+                usedKeys.add(finalCiteKey);
+                
+                // 更新引用键
+                ref.citeKey = finalCiteKey;
+                ref.bibText = updateBibCiteKey(ref.bibText, finalCiteKey);
+            });
+            
+            saveReferences();
+            renderReferences();
+            updateStats();
+            showToast(`已重置 ${references.length} 篇文献的引用键`, 'success');
+        }
+        
+        function clearAll() {
+            references = [];
+            lastAddedId = null;
+            saveReferences();
+            renderReferences();
+            updateStats();
+            closeModal();
+            showToast('所有文献已清空', 'success');
+        }
+
+        function closeModal() {
+            document.getElementById('confirmModal').classList.remove('show');
+        }
+
+        function updateStats() {
+            document.getElementById('refCount').textContent = references.length;
+        }
+
+        function showToast(message, type = '') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast';
+            if (type) toast.classList.add(type);
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        document.getElementById('titleInput').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                searchDblp();
+            }
+        });
+
+        document.getElementById('bibInput').addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 'Enter') {
+                addManualReference();
+            }
+        });
+
+        // 点击其他地方时取消编辑
+        document.addEventListener('click', function(e) {
+            if (editingId && !e.target.closest('.reference-key')) {
+                cancelEdit(editingId);
+            }
+        });
+
+        // 编辑框回车保存，ESC取消
+        document.addEventListener('keydown', function(e) {
+            if (editingId) {
+                if (e.key === 'Enter') {
+                    saveEdit(editingId);
+                } else if (e.key === 'Escape') {
+                    cancelEdit(editingId);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
