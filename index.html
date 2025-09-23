@@ -886,6 +886,7 @@
             if (stored) {
                 try {
                     references = JSON.parse(stored);
+                    normalizeCiteKeys();
                     renderReferences();
                     updateStats();
                 } catch (e) {
@@ -896,6 +897,27 @@
 
         function saveReferences() {
             localStorage.setItem('dblp_references', JSON.stringify(references));
+        }
+
+        function normalizeCiteKeys() {
+            let updated = false;
+
+            references.forEach(ref => {
+                if (!ref.citeKey) return;
+
+                const lowerKey = ref.citeKey.toLowerCase();
+                if (ref.citeKey !== lowerKey) {
+                    ref.citeKey = lowerKey;
+                    if (ref.bibText) {
+                        ref.bibText = updateBibCiteKey(ref.bibText, lowerKey);
+                    }
+                    updated = true;
+                }
+            });
+
+            if (updated) {
+                saveReferences();
+            }
         }
 
         function switchTab(tab) {
@@ -973,17 +995,19 @@
                 
                 loadingText.textContent = `正在从 ${new URL(mirrorToUse).hostname} 搜索...`;
                 
-                const dblpUrl = `${mirrorToUse}/search/publ/api?q=${encodeURIComponent(query)}&format=json&h=20`;
+                const encodedQuery = encodeURIComponent(query);
+                const directUrl = `${mirrorToUse}/search/publ/api?q=${encodedQuery}&format=json&h=20`;
+                const proxyTargetUrl = `${mirrorToUse}/search/publ/api?q=${query}&format=json&h=20`;
                 
                 let response;
                 if (useProxy) {
                     const proxyUrl = 'https://api.allorigins.win/raw?url=';
-                    response = await fetch(proxyUrl + encodeURIComponent(dblpUrl), {
+                    response = await fetch(proxyUrl + encodeURIComponent(proxyTargetUrl), {
                         signal: currentAbortController.signal
                     });
                 } else {
                     // 直接访问，可能会遇到CORS问题
-                    response = await fetch(dblpUrl, {
+                    response = await fetch(directUrl, {
                         signal: currentAbortController.signal,
                         mode: 'cors'
                     });
@@ -1132,10 +1156,11 @@
             const citeKey = generateCiteKey(tempEntry);
             
             // 检查缩写是否重复，如果重复则添加数字后缀
-            let finalCiteKey = citeKey;
+            const baseCiteKey = citeKey.toLowerCase();
+            let finalCiteKey = baseCiteKey;
             let suffix = 2;
-            while (references.some(ref => ref.citeKey === finalCiteKey)) {
-                finalCiteKey = citeKey + suffix;
+            while (references.some(ref => (ref.citeKey || '').toLowerCase() === finalCiteKey)) {
+                finalCiteKey = `${baseCiteKey}${suffix}`;
                 suffix++;
             }
             
@@ -1301,7 +1326,7 @@
                 titleAbbr = titleAbbr.charAt(0).toUpperCase() + titleAbbr.slice(1);
             }
 
-            return `${lastName}${year}${titleAbbr}`;
+            return `${lastName}${year}${titleAbbr}`.toLowerCase();
         }
 
         function addManualReference() {
@@ -1321,10 +1346,11 @@
             const citeKey = generateCiteKey(entry);
             
             // 检查缩写是否重复
-            let finalCiteKey = citeKey;
+            const baseCiteKey = citeKey.toLowerCase();
+            let finalCiteKey = baseCiteKey;
             let suffix = 2;
-            while (references.some(ref => ref.citeKey === finalCiteKey)) {
-                finalCiteKey = citeKey + suffix;
+            while (references.some(ref => (ref.citeKey || '').toLowerCase() === finalCiteKey)) {
+                finalCiteKey = `${baseCiteKey}${suffix}`;
                 suffix++;
             }
             
@@ -1372,7 +1398,7 @@
 
         function saveEdit(id) {
             const input = document.getElementById(`edit-${id}`);
-            const newKey = input.value.trim();
+            const newKey = input.value.trim().toLowerCase();
             
             if (!newKey) {
                 showToast('缩写不能为空', 'error');
@@ -1559,13 +1585,13 @@
             
             references.forEach(ref => {
                 // 重新生成citeKey
-                const baseCiteKey = generateCiteKey(ref.entry);
+                const baseCiteKey = generateCiteKey(ref.entry).toLowerCase();
                 
                 // 处理重复
                 let finalCiteKey = baseCiteKey;
                 let suffix = 2;
                 while (usedKeys.has(finalCiteKey)) {
-                    finalCiteKey = baseCiteKey + suffix;
+                    finalCiteKey = `${baseCiteKey}${suffix}`;
                     suffix++;
                 }
                 
