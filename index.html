@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -38,7 +39,7 @@
             font-size: 2.2em;
             margin-bottom: 8px;
             font-weight: 700;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
         }
 
         .header p {
@@ -69,7 +70,39 @@
             align-items: center;
         }
 
-        .export-btn, .copy-all-btn, .clear-btn {
+        .api-key-btn {
+            background: #6c757d;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .api-key-btn:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(108, 117, 125, 0.3);
+        }
+
+        .api-key-btn.has-key {
+            background: #ffc107;
+            color: #333;
+            box-shadow: 0 4px 15px rgba(255, 193, 7, 0.3);
+        }
+
+        .api-key-btn.has-key:hover {
+            background: #e0a800;
+        }
+
+        .export-btn,
+        .copy-all-btn,
+        .clear-btn {
             color: white;
             padding: 12px 30px;
             border: none;
@@ -162,7 +195,8 @@
             font-size: 1.1em;
         }
 
-        #titleInput, #bibInput {
+        #titleInput,
+        #bibInput {
             width: 100%;
             min-height: 60px;
             padding: 15px;
@@ -180,13 +214,15 @@
             font-size: 14px;
         }
 
-        #titleInput:focus, #bibInput:focus {
+        #titleInput:focus,
+        #bibInput:focus {
             outline: none;
             border-color: #667eea;
             box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
         }
 
-        .search-btn, .add-btn {
+        .search-btn,
+        .add-btn {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
             padding: 15px 40px;
@@ -201,12 +237,14 @@
             overflow: hidden;
         }
 
-        .search-btn:hover, .add-btn:hover {
+        .search-btn:hover,
+        .add-btn:hover {
             transform: translateY(-2px);
             box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
         }
 
-        .search-btn:disabled, .add-btn:disabled {
+        .search-btn:disabled,
+        .add-btn:disabled {
             opacity: 0.6;
             cursor: not-allowed;
         }
@@ -233,8 +271,13 @@
         }
 
         @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
         }
 
         .search-results {
@@ -318,6 +361,8 @@
         .reference-list {
             padding: 30px;
             background: #fafafa;
+            overflow: hidden;
+            /* Prevent child elements from overflowing */
         }
 
         .reference-item {
@@ -349,6 +394,10 @@
 
         .reference-details {
             flex: 1;
+            min-width: 0;
+            /* Critical: Allow flex item to shrink below content size */
+            overflow: hidden;
+            /* Prevent overflow */
         }
 
         .reference-title {
@@ -358,14 +407,18 @@
             margin-bottom: 8px;
         }
 
-        .reference-authors {
-            color: #666;
-            margin-bottom: 5px;
-        }
-
         .reference-venue {
             color: #888;
             font-size: 0.95em;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .reference-authors {
+            color: #666;
+            margin-bottom: 5px;
+            word-break: break-word;
+            overflow-wrap: break-word;
         }
 
         .reference-actions {
@@ -409,7 +462,8 @@
             outline: none;
         }
 
-        .edit-icon, .save-icon {
+        .edit-icon,
+        .save-icon {
             width: 14px;
             height: 14px;
             margin-left: 5px;
@@ -523,11 +577,15 @@
             padding: 10px;
             background: #f8f9fa;
             border-radius: 10px;
+            flex-wrap: wrap;
+            /* Fix: Allow wrapping on small screens */
         }
 
         .mirror-selector label {
             color: #666;
             font-size: 0.9em;
+            white-space: nowrap;
+            /* Keep labels on one line if possible */
         }
 
         .mirror-selector select {
@@ -537,6 +595,8 @@
             font-size: 14px;
             background: white;
             cursor: pointer;
+            max-width: 100%;
+            /* Fix: Prevent select from overflowing */
         }
 
         .mirror-status {
@@ -545,6 +605,8 @@
             border-radius: 12px;
             background: #e8f5e9;
             color: #2e7d32;
+            white-space: nowrap;
+            /* Keep status badge on one line */
         }
 
         .mirror-status.testing {
@@ -555,6 +617,74 @@
         .mirror-status.error {
             background: #ffebee;
             color: #c62828;
+        }
+
+        /* Fix for Reference Item Overflow */
+        .reference-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            word-break: break-word;
+            /* Fix: Break long words */
+            overflow-wrap: break-word;
+            /* Fix: Break long words */
+        }
+
+        .result-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .result-authors,
+        .result-venue {
+            word-break: break-word;
+            /* Fix: Ensure authors and venue wrap */
+            overflow-wrap: break-word;
+            white-space: normal;
+            /* Force wrapping */
+        }
+
+        .reference-key {
+            background: #f0f0f0;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+            max-width: 100%;
+            overflow-x: auto;
+            /* Fix: scroll if key is insanely long */
+            scrollbar-width: none;
+            /* Hide scrollbar for cleaner look */
+        }
+
+        .reference-key::-webkit-scrollbar {
+            display: none;
+        }
+
+        .reference-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+            flex-wrap: wrap;
+            /* Fix: Wrap on small screens */
+        }
+
+        .reference-details {
+            flex: 1;
+            min-width: 0;
+            /* Fix: Allow flex item to shrink below content size */
         }
 
         .confirm-modal {
@@ -579,6 +709,8 @@
             padding: 30px;
             border-radius: 15px;
             max-width: 400px;
+            width: 90%;
+            /* Fix: Responsive width */
             text-align: center;
         }
 
@@ -591,12 +723,16 @@
         .modal-text {
             color: #666;
             margin-bottom: 25px;
+            word-break: break-word;
+            /* Fix: Break long text */
         }
 
         .modal-buttons {
             display: flex;
             gap: 15px;
             justify-content: center;
+            flex-wrap: wrap;
+            /* Fix: Wrap buttons */
         }
 
         .modal-btn {
@@ -623,12 +759,14 @@
         }
     </style>
 </head>
+
 <body>
     <div class="container">
         <div class="header">
             <h1>📚 Master-Bib</h1>
             <p style="font-size: 1.1em; opacity: 0.95; margin-bottom: 20px;">极速文献引用管理工具</p>
-            <div style="background: rgba(255,255,255,0.15); border-radius: 15px; padding: 15px 25px; max-width: 500px; margin: 0 auto;">
+            <div
+                style="background: rgba(255,255,255,0.15); border-radius: 15px; padding: 15px 25px; max-width: 500px; margin: 0 auto;">
                 <strong style="font-size: 1.05em;">⚡ 三步搞定文献引用</strong>
                 <ol style="font-size: 0.95em; margin: 10px 0 5px 0; padding-left: 25px; text-align: left;">
                     <li style="margin: 5px 0;">从 Google Scholar 复制文献标题</li>
@@ -655,7 +793,11 @@
                 <button class="export-btn" onclick="exportBib()">
                     📥 导出到bib文件
                 </button>
-                <button class="reset-btn" onclick="resetAllCiteKeys()" style="background: #6c757d; color: white; padding: 12px 30px; border: none; border-radius: 25px; font-size: 16px; cursor: pointer; transition: all 0.3s;">
+                <button class="api-key-btn" id="apiKeyBtn" onclick="openSettingsModal()">
+                    🔑 API Key
+                </button>
+                <button class="reset-btn" onclick="resetAllCiteKeys()"
+                    style="background: #6c757d; color: white; padding: 12px 30px; border: none; border-radius: 25px; font-size: 16px; cursor: pointer; transition: all 0.3s;">
                     🔄 重置引用名称
                 </button>
                 <button class="clear-btn" onclick="confirmClearAll()">
@@ -691,39 +833,43 @@
                         </label>
                         <span id="mirrorStatus" class="mirror-status"></span>
                     </div>
-                    <button class="search-btn" onclick="searchDblp()" id="searchBtn">
-                        🔍 搜索文献
-                    </button>
+                    <span id="mirrorStatus" class="mirror-status"></span>
                 </div>
-                
-                <div class="loading" id="loading">
-                    <div class="spinner"></div>
-                    <p id="loadingText">正在搜索 DBLP...</p>
-                    <button class="cancel-btn" onclick="cancelSearch()" style="margin-top: 15px; padding: 8px 20px; background: #6c757d; color: white; border: none; border-radius: 20px; cursor: pointer;">
-                        ⏹️ 停止搜索
-                    </button>
-                </div>
-
-                <div class="search-results" id="searchResults"></div>
+                <button class="search-btn" onclick="searchLiterature()" id="searchBtn">
+                    🔍 搜索文献
+                </button>
             </div>
 
-            <div id="manualTab" class="tab-content">
-                <div class="input-group">
-                    <label for="bibInput" class="input-label">
-                        手动输入 BIB 格式文献
-                    </label>
-                    <textarea id="bibInput" placeholder="@inproceedings{...&#10;  title = {...},&#10;  author = {...},&#10;  ...&#10;}"></textarea>
-                    <button class="add-btn" onclick="addManualReference()">
-                        ➕ 添加文献
-                    </button>
-                </div>
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p id="loadingText">正在搜索 DBLP...</p>
+                <button class="cancel-btn" onclick="cancelSearch()"
+                    style="margin-top: 15px; padding: 8px 20px; background: #6c757d; color: white; border: none; border-radius: 20px; cursor: pointer;">
+                    ⏹️ 停止搜索
+                </button>
+            </div>
+
+            <div class="search-results" id="searchResults"></div>
+        </div>
+
+        <div id="manualTab" class="tab-content">
+            <div class="input-group">
+                <label for="bibInput" class="input-label">
+                    手动输入 BIB 格式文献
+                </label>
+                <textarea id="bibInput"
+                    placeholder="@inproceedings{...&#10;  title = {...},&#10;  author = {...},&#10;  ...&#10;}"></textarea>
+                <button class="add-btn" onclick="addManualReference()">
+                    ➕ 添加文献
+                </button>
             </div>
         </div>
 
         <div class="reference-list" id="referenceList">
             <div class="empty-state">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                 </svg>
                 <p>暂无文献，请搜索或添加您的第一篇文献</p>
             </div>
@@ -731,6 +877,25 @@
     </div>
 
     <div class="toast" id="toast"></div>
+
+    <div class="confirm-modal" id="settingsModal">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="modal-title">⚙️ API 设置</div>
+            <div class="modal-text" style="text-align: left;">
+                <label for="semanticKeyInput" class="input-label" style="font-size: 0.95em;">Semantic Scholar API Key
+                    (可选)</label>
+                <input type="password" id="semanticKeyInput" placeholder="输入 Key 以加速搜索"
+                    style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 8px; font-family: monospace; margin-bottom: 10px;">
+                <p style="font-size: 0.85em; color: #666; margin-bottom: 20px;">
+                    💡 用于 Semantic Scholar API 加速。Key 仅保存在本地浏览器中，不会上传。
+                </p>
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn cancel" onclick="closeSettingsModal()">取消</button>
+                <button class="modal-btn confirm" onclick="saveSettings()" style="background: #667eea;">保存设置</button>
+            </div>
+        </div>
+    </div>
 
     <div class="confirm-modal" id="confirmModal">
         <div class="modal-content">
@@ -748,11 +913,11 @@
         let lastAddedId = null;
         let editingId = null;
         let currentAbortController = null;
-        
+
         // DBLP镜像列表
         const dblpMirrors = [
             'https://dblp.org',
-            'https://dblp.uni-trier.de', 
+            'https://dblp.uni-trier.de',
             'https://dblp.dagstuhl.de'
         ];
         let fastestMirror = null;
@@ -760,12 +925,60 @@
         let mirrorSpeeds = {};
         let useProxy = true; // 默认使用代理
 
+        let semanticKey = '';
+
         // 页面加载时从localStorage读取数据
-        window.onload = function() {
+        window.onload = function () {
             loadReferences();
             loadMirrorPreference();
+            loadSettings();
             testMirrors();
         };
+
+        function loadSettings() {
+            const key = localStorage.getItem('semantic_scholar_key');
+            if (key) {
+                semanticKey = key;
+                updateApiKeyBtnState(true);
+            }
+        }
+
+        function updateApiKeyBtnState(hasKey) {
+            const btn = document.getElementById('apiKeyBtn');
+            if (hasKey) {
+                btn.classList.add('has-key');
+                btn.innerHTML = '🔑 Key 已保存';
+            } else {
+                btn.classList.remove('has-key');
+                btn.innerHTML = '🔑 API Key';
+            }
+        }
+
+        function openSettingsModal() {
+            document.getElementById('settingsModal').classList.add('show');
+            document.getElementById('semanticKeyInput').value = semanticKey;
+        }
+
+        function closeSettingsModal() {
+            document.getElementById('settingsModal').classList.remove('show');
+        }
+
+        function saveSettings() {
+            const input = document.getElementById('semanticKeyInput');
+            const key = input.value.trim();
+
+            semanticKey = key;
+            if (key) {
+                localStorage.setItem('semantic_scholar_key', key);
+                updateApiKeyBtnState(true);
+                showToast('API Key 已保存', 'success');
+            } else {
+                localStorage.removeItem('semantic_scholar_key');
+                updateApiKeyBtnState(false);
+                showToast('API Key 已清除', 'success');
+            }
+            closeSettingsModal();
+        }
 
         function loadMirrorPreference() {
             const saved = localStorage.getItem('dblp_mirror_preference');
@@ -773,7 +986,7 @@
                 selectedMirror = saved;
                 document.getElementById('mirrorSelect').value = saved;
             }
-            
+
             const savedProxy = localStorage.getItem('dblp_use_proxy');
             if (savedProxy !== null) {
                 useProxy = savedProxy === 'true';
@@ -784,11 +997,11 @@
         function saveMirrorPreference(mirror) {
             localStorage.setItem('dblp_mirror_preference', mirror);
         }
-        
+
         function onProxyChange() {
             useProxy = document.getElementById('proxyCheck').checked;
             localStorage.setItem('dblp_use_proxy', useProxy);
-            
+
             if (!useProxy) {
                 showToast('直接访问可能因跨域限制失败，如遇问题请启用代理', 'warning');
             }
@@ -798,7 +1011,7 @@
             const select = document.getElementById('mirrorSelect');
             selectedMirror = select.value;
             saveMirrorPreference(selectedMirror);
-            
+
             if (selectedMirror === 'auto') {
                 updateMirrorStatus('testing');
                 testMirrors();
@@ -809,7 +1022,7 @@
 
         function updateMirrorStatus(status, message = '') {
             const statusEl = document.getElementById('mirrorStatus');
-            
+
             if (status === 'testing') {
                 statusEl.className = 'mirror-status testing';
                 statusEl.textContent = '⏱️ 测试中...';
@@ -835,16 +1048,16 @@
 
         async function testMirrors() {
             updateMirrorStatus('testing');
-            
+
             // 测试所有镜像速度，选择最快的
             const testPromises = dblpMirrors.map(async (mirror) => {
                 try {
                     const start = Date.now();
                     const controller = new AbortController();
                     const timeout = setTimeout(() => controller.abort(), 3000);
-                    
+
                     const testUrl = `${mirror}/search/publ/api?q=test&format=json&h=1`;
-                    
+
                     if (useProxy) {
                         const proxyUrl = 'https://api.allorigins.win/raw?url=';
                         await fetch(proxyUrl + encodeURIComponent(testUrl), {
@@ -856,7 +1069,7 @@
                             mode: 'cors'
                         });
                     }
-                    
+
                     clearTimeout(timeout);
                     const time = Date.now() - start;
                     mirrorSpeeds[mirror] = time;
@@ -866,10 +1079,10 @@
                     return { mirror, time: Infinity };
                 }
             });
-            
+
             const results = await Promise.all(testPromises);
             results.sort((a, b) => a.time - b.time);
-            
+
             if (results[0].time !== Infinity) {
                 fastestMirror = results[0].mirror;
                 console.log(`Fastest mirror: ${fastestMirror} (${results[0].time}ms)`);
@@ -923,10 +1136,10 @@
         function switchTab(tab) {
             const tabs = document.querySelectorAll('.tab');
             const contents = document.querySelectorAll('.tab-content');
-            
+
             tabs.forEach(t => t.classList.remove('active'));
             contents.forEach(c => c.classList.remove('active'));
-            
+
             if (tab === 'search') {
                 tabs[0].classList.add('active');
                 document.getElementById('searchTab').classList.add('active');
@@ -957,10 +1170,10 @@
             return priority[type] || 5;
         }
 
-        async function searchDblp() {
+        async function searchLiterature() {
             const titleInput = document.getElementById('titleInput');
             const query = titleInput.value.trim();
-            
+
             if (!query) {
                 showToast('请输入文献标题', 'error');
                 return;
@@ -970,98 +1183,146 @@
             const loading = document.getElementById('loading');
             const loadingText = document.getElementById('loadingText');
             const resultsDiv = document.getElementById('searchResults');
-            
+
             // 创建新的AbortController
             currentAbortController = new AbortController();
-            
+
             searchBtn.disabled = true;
             loading.classList.add('show');
             resultsDiv.classList.remove('show');
             resultsDiv.innerHTML = '';
+            loadingText.textContent = '正在极速搜索 (DBLP & Semantic Scholar)...';
 
             try {
-                // 确定使用哪个镜像
-                let mirrorToUse;
+                // 构建搜索 Promise 数组
+                const promises = [];
+
+                // 1. Semantic Scholar 搜索 (如果有Key或作为备选)
+                promises.push(searchSemanticScholar(query, currentAbortController.signal));
+
+                // 2. DBLP 搜索 (根据设置)
                 if (selectedMirror === 'auto') {
-                    // 自动模式：使用最快的镜像
-                    if (!fastestMirror) {
-                        await testMirrors();
-                    }
-                    mirrorToUse = fastestMirror || dblpMirrors[0];
-                } else {
-                    // 手动模式：使用选择的镜像
-                    mirrorToUse = selectedMirror;
-                }
-                
-                loadingText.textContent = `正在从 ${new URL(mirrorToUse).hostname} 搜索...`;
-                
-                const encodedQuery = encodeURIComponent(query);
-                const directUrl = `${mirrorToUse}/search/publ/api?q=${encodedQuery}&format=json&h=20`;
-                const proxyTargetUrl = `${mirrorToUse}/search/publ/api?q=${query}&format=json&h=20`;
-                
-                let response;
-                if (useProxy) {
-                    const proxyUrl = 'https://api.allorigins.win/raw?url=';
-                    response = await fetch(proxyUrl + encodeURIComponent(proxyTargetUrl), {
-                        signal: currentAbortController.signal
+                    // 自动模式：同时并发请求所有镜像，谁快用谁
+                    dblpMirrors.forEach(mirror => {
+                        promises.push(searchDblpByMirror(mirror, query, currentAbortController.signal));
                     });
                 } else {
-                    // 直接访问，可能会遇到CORS问题
-                    response = await fetch(directUrl, {
-                        signal: currentAbortController.signal,
-                        mode: 'cors'
-                    });
-                }
-                
-                if (!response.ok) {
-                    throw new Error('搜索失败');
+                    // 手动模式：只请求选定的镜像
+                    promises.push(searchDblpByMirror(selectedMirror, query, currentAbortController.signal));
                 }
 
-                const data = await response.json();
-                
-                if (data.result && data.result.hits && data.result.hits.hit) {
-                    let hits = data.result.hits.hit;
-                    
-                    // 按文献类型优先级排序
-                    hits.sort((a, b) => {
-                        const typeA = getVenueType(a.info);
-                        const typeB = getVenueType(b.info);
-                        return getVenuePriority(typeA) - getVenuePriority(typeB);
-                    });
-                    
-                    // 总是显示搜索结果，让用户手动选择
-                    displaySearchResults(hits);
+                // 使用 Promise.any 获取最快的成功结果
+                // 注意：Promise.any 是 ES2021 特性，主流浏览器已支持
+                const result = await Promise.any(promises);
+
+                if (result && result.hits && result.hits.length > 0) {
+                    showToast(`搜索完成，来源: ${result.source}`, 'success');
+                    displaySearchResults(result.hits);
                 } else {
-                    resultsDiv.innerHTML = '<p style="padding: 20px; text-align: center; color: #666;">未找到相关文献</p>';
-                    resultsDiv.classList.add('show');
+                    // 如果所有源都成功返回但都没有结果
+                    throw new Error('No results found');
                 }
+
             } catch (error) {
                 if (error.name === 'AbortError') {
                     showToast('搜索已取消', 'warning');
                     resultsDiv.innerHTML = '<p style="padding: 20px; text-align: center; color: #666;">搜索已取消</p>';
                     resultsDiv.classList.add('show');
+                } else if (error instanceof AggregateError) {
+                    console.error('All searches failed:', error.errors);
+                    showToast('所有来源搜索均失败，请稍后重试', 'error');
+                    resultsDiv.innerHTML = '<p style="padding: 20px; text-align: center; color: #666;">未找到相关文献 (所有源都无法访问)</p>';
+                    resultsDiv.classList.add('show');
                 } else {
                     console.error('Search error:', error);
-                    // 如果当前镜像失败，尝试下一个
-                    if (fastestMirror) {
-                        const currentIndex = dblpMirrors.indexOf(fastestMirror);
-                        const nextMirror = dblpMirrors[(currentIndex + 1) % dblpMirrors.length];
-                        if (nextMirror !== fastestMirror) {
-                            fastestMirror = nextMirror;
-                            showToast('切换到备用镜像，请重试', 'warning');
-                        } else {
-                            showToast('搜索失败，请稍后重试', 'error');
-                        }
-                    } else {
-                        showToast('搜索失败，请稍后重试', 'error');
-                    }
+                    // 只有当没有任何结果时显示
+                    resultsDiv.innerHTML = '<p style="padding: 20px; text-align: center; color: #666;">未找到相关文献</p>';
+                    resultsDiv.classList.add('show');
                 }
             } finally {
                 searchBtn.disabled = false;
                 loading.classList.remove('show');
-                loadingText.textContent = '正在搜索 DBLP...';
                 currentAbortController = null;
             }
+        }
+
+        async function searchSemanticScholar(query, signal) {
+            const fields = 'title,authors,venue,year,publicationDate,externalIds,journal,publicationTypes';
+            const url = `https://api.semanticscholar.org/graph/v1/paper/search?query=${encodeURIComponent(query)}&limit=10&fields=${fields}`;
+
+            const headers = {};
+            if (semanticKey) {
+                headers['x-api-key'] = semanticKey;
+            }
+
+            const response = await fetch(url, { headers, signal });
+
+            if (!response.ok) {
+                throw new Error(`Semantic Scholar error: ${response.status}`);
+            }
+
+            const data = await response.json();
+
+            if (!data.data || data.data.length === 0) {
+                return { source: 'Semantic Scholar', hits: [] };
+            }
+
+            // 归一化为 DBLP 格式
+            const hits = data.data.map(item => {
+                return {
+                    info: {
+                        title: item.title,
+                        authors: {
+                            author: item.authors ? item.authors.map(a => a.name) : []
+                        },
+                        venue: item.venue || (item.journal ? item.journal.name : ''),
+                        year: item.year ? item.year.toString() : '',
+                        type: item.publicationTypes ? item.publicationTypes.join(', ') : '',
+                        key: item.paperId // 用 paperId 作为 key
+                    }
+                };
+            });
+
+            return { source: 'Semantic Scholar', hits };
+        }
+
+        async function searchDblpByMirror(mirror, query, signal) {
+            const encodedQuery = encodeURIComponent(query);
+            // 这里使用 query 而不是 encodedQuery 作为 params 的一部分，是因为 proxyTargetUrl 构建时需要注意
+            const directUrl = `${mirror}/search/publ/api?q=${encodedQuery}&format=json&h=20`;
+
+            let response;
+            if (useProxy) {
+                // 注意：这里 proxyTargetUrl 需要是未编码的 query 部分，因为 encodeURIComponent 会再次编码
+                // 修正：Proxy Url 构建逻辑
+                const target = `${mirror}/search/publ/api?q=${query}&format=json&h=20`;
+                const proxyUrl = 'https://api.allorigins.win/raw?url=';
+                response = await fetch(proxyUrl + encodeURIComponent(target), { signal });
+            } else {
+                response = await fetch(directUrl, {
+                    signal,
+                    mode: 'cors'
+                });
+            }
+
+            if (!response.ok) {
+                throw new Error(`DBLP(${mirror}) error: ${response.status}`);
+            }
+
+            const data = await response.json();
+
+            let hits = [];
+            if (data.result && data.result.hits && data.result.hits.hit) {
+                hits = data.result.hits.hit;
+                // 按文献类型优先级排序
+                hits.sort((a, b) => {
+                    const typeA = getVenueType(a.info);
+                    const typeB = getVenueType(b.info);
+                    return getVenuePriority(typeA) - getVenuePriority(typeB);
+                });
+            }
+
+            return { source: `DBLP(${new URL(mirror).hostname})`, hits };
         }
 
         function cancelSearch() {
@@ -1072,31 +1333,31 @@
 
         function displaySearchResults(hits) {
             const resultsDiv = document.getElementById('searchResults');
-            
+
             resultsDiv.innerHTML = hits.map((hit, index) => {
                 const info = hit.info;
-                
+
                 // 清理作者名字显示
                 const cleanAuthorDisplay = (author) => {
                     const text = author.text || author;
                     return text.replace(/\s+\d{4}$/, '').trim();
                 };
-                
-                const authors = info.authors ? 
-                    (Array.isArray(info.authors.author) ? 
-                        info.authors.author.map(cleanAuthorDisplay).join(', ') : 
-                        cleanAuthorDisplay(info.authors.author)) 
+
+                const authors = info.authors ?
+                    (Array.isArray(info.authors.author) ?
+                        info.authors.author.map(cleanAuthorDisplay).join(', ') :
+                        cleanAuthorDisplay(info.authors.author))
                     : 'Unknown';
-                
+
                 const venue = info.venue || info.booktitle || info.journal || '';
                 const year = info.year || '';
                 const venueType = getVenueType(info);
-                
+
                 // 清理title显示
                 let displayTitle = info.title || '';
                 displayTitle = displayTitle.replace(/\[inline-graphic[^\]]*\]/g, '').trim();
                 displayTitle = displayTitle.replace(/\.$/, '');
-                
+
                 let badgeHtml = '';
                 if (venueType === 'conference') {
                     badgeHtml = '<span class="venue-badge conference">会议</span>';
@@ -1105,7 +1366,7 @@
                 } else if (venueType === 'arxiv') {
                     badgeHtml = '<span class="venue-badge arxiv">arXiv</span>';
                 }
-                
+
                 return `
                     <div class="result-item" onclick="selectResult(${index})">
                         <div class="result-title">${displayTitle} ${badgeHtml}</div>
@@ -1114,16 +1375,16 @@
                     </div>
                 `;
             }).join('');
-            
+
             resultsDiv.classList.add('show');
-            
+
             window.currentSearchResults = hits;
         }
 
         function selectResult(index) {
             const hit = window.currentSearchResults[index];
             const info = hit.info;
-            
+
             // 检查是否已存在相同文献
             const isDuplicate = references.some(ref => {
                 const refTitle = (ref.entry.title || '').toLowerCase();
@@ -1132,29 +1393,29 @@
                 const cleanTitle = (t) => t.replace(/[^a-z0-9\s]/g, '').trim();
                 return cleanTitle(refTitle) === cleanTitle(newTitle);
             });
-            
+
             if (isDuplicate) {
                 showToast('该文献已存在，请勿重复添加', 'warning');
                 return;
             }
-            
+
             // 清理作者名字，去除编号
             const cleanAuthor = (author) => {
                 const text = author.text || author;
                 // 去除名字后的数字编号 (如 "Qing Li 0003" -> "Qing Li")
                 return text.replace(/\s+\d{4}$/, '').trim();
             };
-            
-            const authors = info.authors ? 
-                (Array.isArray(info.authors.author) ? 
-                    info.authors.author.map(cleanAuthor).join(' and ') : 
-                    cleanAuthor(info.authors.author)) 
+
+            const authors = info.authors ?
+                (Array.isArray(info.authors.author) ?
+                    info.authors.author.map(cleanAuthor).join(' and ') :
+                    cleanAuthor(info.authors.author))
                 : 'Unknown';
-            
+
             // 先生成entry和citeKey
             const tempEntry = parseBib(generateBibFromInfo(info, authors));
             const citeKey = generateCiteKey(tempEntry);
-            
+
             // 检查缩写是否重复，如果重复则添加数字后缀
             const baseCiteKey = citeKey.toLowerCase();
             let finalCiteKey = baseCiteKey;
@@ -1163,11 +1424,11 @@
                 finalCiteKey = `${baseCiteKey}${suffix}`;
                 suffix++;
             }
-            
+
             // 用最终的citeKey重新生成BIB文本
             const bibEntry = generateBibFromInfo(info, authors, finalCiteKey);
             const entry = parseBib(bibEntry);
-            
+
             const reference = {
                 id: Date.now(),
                 bibText: bibEntry,
@@ -1177,12 +1438,12 @@
 
             references.push(reference);
             lastAddedId = reference.id;
-            
+
             saveReferences();
             renderReferences();
             updateStats();
             showToast('文献添加成功！', 'success');
-            
+
             document.getElementById('titleInput').value = '';
             document.getElementById('searchResults').classList.remove('show');
         }
@@ -1192,18 +1453,18 @@
             const type = info.journal ? 'article' : 'inproceedings';
             // 使用传入的citeKey或者生成的citeKey，而不是DBLP的key
             const key = citeKey || 'unknown';
-            
+
             let bib = `@${type}{${key},\n`;
-            
+
             // 清理title，去除特殊字符
             if (info.title) {
                 let cleanTitle = info.title.replace(/\[inline-graphic[^\]]*\]/g, '').trim();
                 cleanTitle = cleanTitle.replace(/\.$/, ''); // 去除末尾的句号
                 bib += `  title = {${cleanTitle}},\n`;
             }
-            
+
             if (authors) bib += `  author = {${authors}},\n`;
-            
+
             // 确保booktitle字段存在（会议论文）
             if (type === 'inproceedings') {
                 let booktitle = info.booktitle || info.venue || '';
@@ -1218,27 +1479,27 @@
                 }
                 if (booktitle) bib += `  booktitle = {${booktitle}},\n`;
             }
-            
+
             // 期刊论文使用journal字段
             if (type === 'article' && info.journal) {
                 bib += `  journal = {${info.journal}},\n`;
             }
-            
+
             if (info.pages) bib += `  pages = {${info.pages}},\n`;
             if (info.year) bib += `  year = {${info.year}},\n`;
             if (info.volume) bib += `  volume = {${info.volume}},\n`;
             if (info.number) bib += `  number = {${info.number}},\n`;
             // 不再添加url和doi
-            
+
             bib = bib.replace(/,\n$/, '\n');
             bib += '}';
-            
+
             return bib;
         }
 
         function parseBib(bibText) {
             const entry = {};
-            
+
             const typeMatch = bibText.match(/@(\w+)\s*{([^,]*),?/);
             if (typeMatch) {
                 entry.type = typeMatch[1];
@@ -1246,7 +1507,7 @@
             }
 
             const fields = ['title', 'author', 'booktitle', 'journal', 'pages', 'year', 'volume', 'number'];
-            
+
             fields.forEach(field => {
                 const regex = new RegExp(`${field}\\s*=\\s*[{"]([^}"]*)`, 'i');
                 const match = bibText.match(regex);
@@ -1272,7 +1533,7 @@
 
             const authors = entry.author.split(/\s+and\s+/i);
             const firstAuthor = authors[0].trim();
-            
+
             let lastName = '';
             if (firstAuthor.includes(',')) {
                 lastName = firstAuthor.split(',')[0].trim();
@@ -1280,7 +1541,7 @@
                 const parts = firstAuthor.split(/\s+/);
                 lastName = parts[parts.length - 1];
             }
-            
+
             // 首字母大写，其余小写
             lastName = lastName.charAt(0).toUpperCase() + lastName.slice(1).toLowerCase();
             lastName = lastName.replace(/[^a-zA-Z]/g, '');
@@ -1290,13 +1551,13 @@
             // 改进标题缩写生成
             let titleAbbr = '';
             const title = entry.title;
-            
+
             // 检查是否有冒号
             if (title.includes(':')) {
                 // 使用冒号前的部分
                 const beforeColon = title.split(':')[0].trim();
                 const words = beforeColon.split(/\s+/);
-                
+
                 // 如果冒号前只有一个词，直接用它
                 if (words.length === 1) {
                     titleAbbr = words[0].replace(/[^a-zA-Z]/g, '');
@@ -1310,7 +1571,7 @@
                 // 没有冒号，使用前三个有意义的单词首字母
                 const words = title.split(/\s+/)
                     .filter(w => w.length > 2 && !['the', 'and', 'for', 'with', 'from'].includes(w.toLowerCase()));
-                
+
                 if (words.length >= 3) {
                     titleAbbr = words.slice(0, 3)
                         .map(w => w.charAt(0).toUpperCase())
@@ -1320,7 +1581,7 @@
                     titleAbbr = words[0].replace(/[^a-zA-Z]/g, '');
                 }
             }
-            
+
             // 确保titleAbbr首字母大写
             if (titleAbbr) {
                 titleAbbr = titleAbbr.charAt(0).toUpperCase() + titleAbbr.slice(1);
@@ -1337,14 +1598,14 @@
             }
 
             const entry = parseBib(bibText);
-            
+
             if (!entry.title) {
                 showToast('无法解析文献标题，请检查格式', 'error');
                 return;
             }
 
             const citeKey = generateCiteKey(entry);
-            
+
             // 检查缩写是否重复
             const baseCiteKey = citeKey.toLowerCase();
             let finalCiteKey = baseCiteKey;
@@ -1353,10 +1614,10 @@
                 finalCiteKey = `${baseCiteKey}${suffix}`;
                 suffix++;
             }
-            
+
             // 更新BIB文本中的引用键
             const updatedBibText = updateBibCiteKey(bibText, finalCiteKey);
-            
+
             const reference = {
                 id: Date.now(),
                 bibText: updatedBibText,
@@ -1366,7 +1627,7 @@
 
             references.push(reference);
             lastAddedId = reference.id;
-            
+
             saveReferences();
             renderReferences();
             document.getElementById('bibInput').value = '';
@@ -1378,11 +1639,11 @@
             if (editingId && editingId !== id) {
                 cancelEdit(editingId);
             }
-            
+
             editingId = id;
             const ref = references.find(r => r.id === id);
             if (!ref) return;
-            
+
             const keyDiv = document.querySelector(`[data-ref-id="${id}"] .reference-key`);
             keyDiv.classList.add('editing');
             keyDiv.innerHTML = `
@@ -1391,7 +1652,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
                 </svg>
             `;
-            
+
             document.getElementById(`edit-${id}`).focus();
             document.getElementById(`edit-${id}`).select();
         }
@@ -1399,12 +1660,12 @@
         function saveEdit(id) {
             const input = document.getElementById(`edit-${id}`);
             const newKey = input.value.trim().toLowerCase();
-            
+
             if (!newKey) {
                 showToast('缩写不能为空', 'error');
                 return;
             }
-            
+
             const ref = references.find(r => r.id === id);
             if (ref) {
                 ref.citeKey = newKey;
@@ -1414,10 +1675,10 @@
                 renderReferences();
                 showToast('缩写已更新', 'success');
             }
-            
+
             editingId = null;
         }
-        
+
         function updateBibCiteKey(bibText, newCiteKey) {
             // 替换BIB文本中的引用键
             return bibText.replace(/@(\w+)\{[^,]*,/, `@$1{${newCiteKey},`);
@@ -1438,7 +1699,7 @@
 
         function renderReferences() {
             const listEl = document.getElementById('referenceList');
-            
+
             if (references.length === 0) {
                 listEl.innerHTML = `
                     <div class="empty-state">
@@ -1530,7 +1791,7 @@
             }
 
             const bibContent = references.map(ref => ref.bibText).join('\n\n');
-            
+
             navigator.clipboard.writeText(bibContent).then(() => {
                 showToast(`已复制 ${references.length} 篇文献到剪贴板`, 'success');
             }).catch(() => {
@@ -1563,7 +1824,7 @@
             a.click();
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
-            
+
             showToast(`已导出 ${references.length} 篇文献`, 'success');
         }
 
@@ -1580,13 +1841,13 @@
                 showToast('没有文献需要重置', 'warning');
                 return;
             }
-            
+
             const usedKeys = new Set();
-            
+
             references.forEach(ref => {
                 // 重新生成citeKey
                 const baseCiteKey = generateCiteKey(ref.entry).toLowerCase();
-                
+
                 // 处理重复
                 let finalCiteKey = baseCiteKey;
                 let suffix = 2;
@@ -1594,20 +1855,20 @@
                     finalCiteKey = `${baseCiteKey}${suffix}`;
                     suffix++;
                 }
-                
+
                 usedKeys.add(finalCiteKey);
-                
+
                 // 更新引用键
                 ref.citeKey = finalCiteKey;
                 ref.bibText = updateBibCiteKey(ref.bibText, finalCiteKey);
             });
-            
+
             saveReferences();
             renderReferences();
             updateStats();
             showToast(`已重置 ${references.length} 篇文献的引用键`, 'success');
         }
-        
+
         function clearAll() {
             references = [];
             lastAddedId = null;
@@ -1632,34 +1893,34 @@
             toast.className = 'toast';
             if (type) toast.classList.add(type);
             toast.classList.add('show');
-            
+
             setTimeout(() => {
                 toast.classList.remove('show');
             }, 3000);
         }
 
-        document.getElementById('titleInput').addEventListener('keydown', function(e) {
+        document.getElementById('titleInput').addEventListener('keydown', function (e) {
             if (e.key === 'Enter' && !e.shiftKey) {
                 e.preventDefault();
                 searchDblp();
             }
         });
 
-        document.getElementById('bibInput').addEventListener('keydown', function(e) {
+        document.getElementById('bibInput').addEventListener('keydown', function (e) {
             if (e.ctrlKey && e.key === 'Enter') {
                 addManualReference();
             }
         });
 
         // 点击其他地方时取消编辑
-        document.addEventListener('click', function(e) {
+        document.addEventListener('click', function (e) {
             if (editingId && !e.target.closest('.reference-key')) {
                 cancelEdit(editingId);
             }
         });
 
         // 编辑框回车保存，ESC取消
-        document.addEventListener('keydown', function(e) {
+        document.addEventListener('keydown', function (e) {
             if (editingId) {
                 if (e.key === 'Enter') {
                     saveEdit(editingId);
@@ -1670,4 +1931,5 @@
         });
     </script>
 </body>
+
 </html>
